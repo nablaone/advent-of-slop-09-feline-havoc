@@ -279,6 +279,8 @@ const keys = new Set<string>();
 let jumpPressed = false;
 let swatPressed = false;
 let camYaw = Math.PI;
+/** Where the cat faces. A/D, the mouse and the joystick turn it; the camera follows it from behind. */
+let heading = Math.PI;
 let camPitch = 0.32;
 let camDist = 1.7;
 let playing = false;
@@ -301,7 +303,7 @@ addEventListener('blur', () => keys.clear());
 const canvas = renderer.domElement;
 document.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement !== canvas) return;
-  camYaw -= e.movementX * 0.0026;
+  heading -= e.movementX * 0.0026;
   camPitch = Math.min(1.25, Math.max(-0.25, camPitch + e.movementY * 0.0022));
 });
 canvas.addEventListener('mousedown', () => {
@@ -364,7 +366,7 @@ canvas.addEventListener('touchmove', (e) => {
       joy.y = (dy * k) / 60;
       knob.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
     } else if (t.identifier === look.id) {
-      camYaw -= (t.clientX - look.x) * 0.006;
+      heading -= (t.clientX - look.x) * 0.006;
       camPitch = Math.min(1.25, Math.max(-0.25, camPitch + (t.clientY - look.y) * 0.005));
       look.x = t.clientX;
       look.y = t.clientY;
@@ -394,30 +396,23 @@ tap('#btn-jump', () => (jumpPressed = true));
 tap('#btn-swat', () => (swatPressed = true));
 tap('#btn-meow', () => sfx.meow());
 
-function readInput(dt: number): { x: number; z: number; sprint: boolean } {
+function readInput(dt: number): { x: number; z: number; sprint: boolean; face: number } {
   let f = 0;
-  let s = 0;
+  let turn = 0;
   if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1;
-  if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
-  if (keys.has('KeyD') || keys.has('ArrowRight')) s += 1;
-  if (keys.has('KeyA') || keys.has('ArrowLeft')) s -= 1;
-  if (keys.has('KeyQ')) camYaw += dt * 2.5;
-  if (keys.has('KeyE')) camYaw -= dt * 2.5;
+  if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 0.5; // backs up slowly, still facing forward
+  if (keys.has('KeyD') || keys.has('ArrowRight') || keys.has('KeyE')) turn += 1;
+  if (keys.has('KeyA') || keys.has('ArrowLeft') || keys.has('KeyQ')) turn -= 1;
   let sprint = keys.has('ShiftLeft') || keys.has('ShiftRight');
   if (joy.id >= 0) {
-    f = -joy.y;
-    s = joy.x;
-    sprint = Math.hypot(joy.x, joy.y) > 0.9;
+    f = joy.y < 0 ? -joy.y : -joy.y * 0.5;
+    turn = Math.abs(joy.x) > 0.2 ? joy.x : 0;
+    sprint = -joy.y > 0.9;
   }
-  const len = Math.hypot(f, s);
-  if (len > 1) {
-    f /= len;
-    s /= len;
-  }
-  // Camera forward is (sin yaw, cos yaw); its right is (-cos yaw, sin yaw).
-  const fx = Math.sin(camYaw);
-  const fz = Math.cos(camYaw);
-  return { x: fx * f - fz * s, z: fz * f + fx * s, sprint };
+  heading -= turn * 2.8 * dt;
+  const fx = Math.sin(heading);
+  const fz = Math.cos(heading);
+  return { x: fx * f, z: fz * f, sprint, face: heading };
 }
 
 // ---------------------------------------------------------------- camera
@@ -428,6 +423,10 @@ function updateCamera(dt: number): void {
   const p = cat.body.interpolatedPosition;
   const want = new THREE.Vector3(p.x, p.y + 0.3, p.z);
   camTarget.lerp(want, 1 - Math.exp(-14 * dt));
+  // Always behind the cat.
+  let dy = cat.yaw - camYaw;
+  dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+  camYaw += dy * (1 - Math.exp(-10 * dt));
   const cp = Math.cos(camPitch);
   const dir = new THREE.Vector3(-Math.sin(camYaw) * cp, Math.sin(camPitch), -Math.cos(camYaw) * cp);
   // Pull the camera in front of walls, furniture and big props between it and the cat.
@@ -461,6 +460,7 @@ function reset(): void {
   buildAll();
   cat.respawn();
   camYaw = Math.PI;
+  heading = Math.PI;
   score = 0;
   broken = 0;
   combo = 0;
@@ -518,6 +518,7 @@ Object.assign(window, {
     },
     view(yaw: number, pitch: number, dist: number) {
       camYaw = yaw;
+      heading = yaw;
       camPitch = pitch;
       camDist = dist;
     },

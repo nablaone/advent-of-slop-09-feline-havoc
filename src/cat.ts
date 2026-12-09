@@ -18,6 +18,8 @@ export interface CatInput {
   sprint: boolean;
   jump: boolean;
   swat: boolean;
+  /** Facing to turn to. Without it the cat turns towards where it moves. */
+  face?: number;
 }
 
 type State = 'normal' | 'tumble' | 'flop' | 'getup';
@@ -234,7 +236,7 @@ export class Cat {
       const k = 1 - Math.exp(-(this.grounded ? 14 : 3) * dt);
       v.x += (input.x * speed - v.x) * k;
       v.z += (input.z * speed - v.z) * k;
-      if (len > 0.1) {
+      if (input.face === undefined && len > 0.1) {
         const target = Math.atan2(input.x, input.z);
         this.yaw = wrap(this.yaw + wrap(target - this.yaw) * (1 - Math.exp(-12 * dt)));
       }
@@ -260,6 +262,7 @@ export class Cat {
       v.z -= v.z * k;
     }
 
+    if (input.face !== undefined) this.yaw = wrap(input.face);
     this.body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), this.yaw);
     this.updateTumble(dt);
 

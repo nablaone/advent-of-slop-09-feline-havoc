@@ -13,9 +13,10 @@ The cat always recovers. A long drop starts the righting reflex: it flips, twist
 something heavy hits it, it tumbles. If it is still spinning when it lands, it flops on its side, then gets up and
 walks it off.
 
-- **Keyboard and mouse**: WASD to run, Shift to sprint, Space to jump, click or F to swat with a paw, mouse to look,
-  wheel to zoom, M to meow, R to reset the room.
-- **Touch**: left thumb to run, right thumb to look, buttons to jump, swat and meow.
+- **Keyboard and mouse**: W to run, A and D or the mouse to turn, S to back up, Shift to sprint, Space to jump,
+  click or F to swat with a paw, wheel to zoom, M to meow, R to reset the room. The camera always stays behind the
+  cat.
+- **Touch**: left thumb to run and turn, right thumb to turn, buttons to jump, swat and meow.
 
 ## Sources
 
