@@ -2,12 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Feline havoc: be the cat, wreck the living room</title>
+    <meta name="description" content="A 3D cat game. Run, jump and swat your way through a Christmas living room. Everything falls, the cat always lands on its feet." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Feline havoc: be the cat, wreck the living room" />
+    <meta property="og:description" content="A 3D cat game. Run, jump and swat your way through a Christmas living room. Everything falls, the cat always lands on its feet." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +16,34 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
+    <advent-badge day="9" name="Feline havoc"></advent-badge>
     <main id="app"></main>
+
+    <section id="hud" aria-live="polite">
+      <div id="score">0</div>
+      <div id="stats"></div>
+      <div id="rank"></div>
+    </section>
+    <div id="popups"></div>
+
+    <section id="overlay">
+      <div class="card">
+        <h1>Feline havoc</h1>
+        <p>The humans are out. The living room is yours.</p>
+        <p class="keys">
+          <b>WASD</b> run · <b>Shift</b> sprint · <b>Space</b> jump · <b>Click</b> or <b>F</b> swat<br />
+          <b>Mouse</b> look · <b>Wheel</b> zoom · <b>M</b> meow · <b>R</b> reset room
+        </p>
+        <p class="keys touch-only">Left thumb: run · Right thumb: look · Buttons: jump, swat, meow</p>
+        <button id="play" type="button">Play</button>
+      </div>
+    </section>
+
+    <div id="stick" hidden><div id="knob"></div></div>
+    <div id="buttons">
+      <button id="btn-meow" type="button">Meow</button>
+      <button id="btn-swat" type="button">Swat</button>
+      <button id="btn-jump" type="button">Jump</button>
+    </div>
   </body>
 </html>

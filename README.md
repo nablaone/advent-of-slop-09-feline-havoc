@@ -1,29 +1,35 @@
-# My Advent of AI Slop entry
+# Feline havoc
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 9 of [Advent of AI Slop](https://advent-of-slop.quesma.com): feline havoc.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+**Live:** https://nablaone.github.io/advent-of-slop-09-feline-havoc/
 
-## Publishing
+You are the cat. The humans are out, and the Christmas living room is yours. Run through it in 3D with the camera
+behind you. Everything has physics: chairs tip over, books spill off the shelf, the tree falls and its ornaments
+shatter, and the TV comes off its stand. Each thing you knock over or break adds to your havoc score. Do it fast to
+build a combo.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+The cat always recovers. A long drop starts the righting reflex: it flips, twists back and lands on its feet. If
+something heavy hits it, it tumbles. If it is still spinning when it lands, it flops on its side, then gets up and
+walks it off.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- **Keyboard and mouse**: WASD to run, Shift to sprint, Space to jump, click or F to swat with a paw, mouse to look,
+  wheel to zoom, M to meow, R to reset the room.
+- **Touch**: left thumb to run, right thumb to look, buttons to jump, swat and meow.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## Sources
 
-## More
+- No external data, pictures or sounds. The room, the cat and every object are built from simple shapes in code.
+  Textures are drawn on a canvas, and every sound is made with the
+  [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).
+- Libraries: [three.js](https://threejs.org/) for 3D and [cannon-es](https://github.com/pmndrs/cannon-es) for
+  physics.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+## How it was made
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+Built with Claude Code (agent) running Claude Opus 5.5 (model), in one session, from the brief "first person view,
+from behind, run the cat through everything, it should recover from falling". It was tested in Chrome by scripted
+runs: landing on each surface, knock-downs, the tree falling and the frame rate. Tokens used: not measured.
 
 ```sh
 pnpm install
